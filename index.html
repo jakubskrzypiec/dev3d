@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUMEN Residence · Apartamenty ponad parkiem</title>
+<meta name="description" content="LUMEN Residence: 17 pięter, apartamenty z widokiem na park i panoramę miasta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader__bar"><span id="loaderBar"></span></div>
+  <div class="loader__pct" id="loaderPct">0%</div>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#apartamenty" class="btn btn--ghost nav__cta">Umów prezentację</a>
+</header>
+
+<main id="top">
+  <!-- ======== PRZELOT ======== -->
+  <section class="flight" id="flight">
+    <div class="flight__sticky">
+      <canvas id="canvas"></canvas>
+      <div class="shade shade--top"></div>
+      <div class="shade shade--bottom" id="shadeBottom"></div>
+
+      <!-- 1. intro -->
+      <div class="intro" id="intro">
+        <p class="eyebrow">Nowa inwestycja · 2027</p>
+        <h1 class="display reveal"><span class="ln"><span>Mieszkaj</span></span><span class="ln"><em>ponad parkiem.</em></span></h1>
+        <p class="lead">17 pięter, 64 apartamenty i widok, który zmienia się z każdym zachodem słońca.</p>
+        <div class="scrollcue"><span></span>Przewiń, aby wejść do środka</div>
+      </div>
+
+      <!-- 2. piętra -->
+      <div class="floors" id="floorsPanel">
+        <p class="eyebrow">Wybierz piętro</p>
+        <div class="floors__num"><span id="floorNum">01</span><small>/ 17</small></div>
+        <p class="floors__txt" id="floorTxt">Każde piętro z widokiem na park</p>
+      </div>
+      <div class="floorcard" id="floorCard">
+        <span class="floorcard__dot"></span>
+        <div class="floorcard__top"><p class="eyebrow" id="fcLabel">Piętro 17 · Penthouse</p><span class="floorcard__status" id="fcStatus">Dostępny</span></div>
+        <h3 id="fcTitle">Apartament 17.1</h3>
+        <ul>
+          <li><b id="fcM2">186</b> m²</li>
+          <li><b id="fcRooms">5</b> <span id="fcRoomsTxt">pokoi</span></li>
+          <li><b id="fcExtraN">2</b> <span id="fcExtraTxt">tarasy</span></li>
+        </ul>
+        <p class="floorcard__price">od <span id="fcPrice">3 950 000</span> zł</p>
+      </div>
+
+      <!-- 3. napisy w trakcie przelotu -->
+      <div class="caption" data-from="16" data-to="112"><p class="eyebrow">Piętro 17</p><h2><span class="ln"><span>Ponad 60 metrów</span></span><span class="ln"><span>nad koronami drzew</span></span></h2></div>
+      <div class="caption caption--right" data-from="188" data-to="300"><p class="eyebrow">Hol</p><h2><span class="ln"><span>Dąb, trawertyn</span></span><span class="ln"><span>i ciepłe światło</span></span></h2></div>
+      <div class="caption" data-from="332" data-to="444"><p class="eyebrow">Strefa prywatna</p><h2><span class="ln"><span>Sypialnie oddzielone</span></span><span class="ln"><span>od części dziennej</span></span></h2></div>
+      <div class="caption caption--right" data-from="492" data-to="600"><p class="eyebrow">Salon · 58 m²</p><h2><span class="ln"><span>Szkło od podłogi</span></span><span class="ln"><span>do sufitu</span></span></h2></div>
+
+      <!-- 4. hero końcowe -->
+      <div class="hero" id="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">LUMEN Residence</p>
+          <h2 class="display"><span class="ln"><span>Twój widok.</span></span><span class="ln"><em>Każdego wieczoru.</em></span></h2>
+          <p class="lead">Apartamenty od 48 do 186 m² z prywatnymi tarasami, w zieleni parku i 12 minut od centrum.</p>
+        </div>
+        <dl class="hero__stats">
+          <div><dt>Metraże</dt><dd>48–186 m²</dd></div>
+          <div><dt>Piętra</dt><dd>17</dd></div>
+          <div><dt>Oddanie</dt><dd>IV kw. 2027</dd></div>
+        </dl>
+      </div>
+
+      <ol class="chapters" id="chapters">
+        <li data-at="0"><span>01</span>Budynek</li>
+        <li data-at="0.04"><span>02</span>Piętro</li>
+        <li data-at="0.2"><span>03</span>Przelot</li>
+        <li data-at="0.45"><span>04</span>Wnętrze</li>
+        <li data-at="0.9"><span>05</span>Widok</li>
+      </ol>
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+    </div>
+  </section>
+
+  <!-- ======== RZUT 3D ======== -->
+  <section class="plan" id="apartamenty">
+    <div class="plan__sticky">
+      <canvas id="plan3d"></canvas>
+      <div class="plan__labels" id="planLabels"></div>
+      <div class="plan__head" id="planHead">
+        <p class="eyebrow">Apartament 17.1 · Penthouse</p>
+        <h2 class="display display--dark"><span class="ln"><span>Każdy metr</span></span><span class="ln"><em>na swoim miejscu.</em></span></h2>
+      </div>
+      <aside class="ppanel" id="planPanel">
+        <div class="ppanel__head">
+          <p class="eyebrow">Apartament 17.1</p>
+          <h3>Penthouse</h3>
+          <p class="ppanel__sub">Piętro 17 · widok na park i panoramę miasta</p>
+        </div>
+        <div class="ppanel__list" id="planList"></div>
+        <div class="ppanel__foot">
+          <div><b>140</b><span>m² wnętrza</span></div>
+          <div><b>20</b><span>m² tarasu</span></div>
+          <div><b>4</b><span>pokoje</span></div>
+        </div>
+        <div class="ppanel__rot">
+          <span class="ppanel__dial"><i id="planDial"></i></span>
+          <span class="ppanel__deg" id="planDeg">0°</span>
+          <span class="ppanel__hint">Przewijaj, aby obrócić</span>
+          <span class="ppanel__bar"><i id="planBar"></i></span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<script src="main.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="plan.js"></script>
+</body>
+</html>
