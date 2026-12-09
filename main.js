@@ -286,7 +286,7 @@
   load(mode, f => {
     bar.style.width = (f * 100) + '%';
     pct.textContent = Math.round(f * 100) + '%';
-    if (!shown && f > .35) { shown = true; reveal(); }
+    if (!shown && f > .12 && cache[mode][0] && cache[mode][0]._ok) { shown = true; reveal(); }
   }).then(reveal);
   function reveal() {
     if (document.body.classList.contains('is-in')) return;
